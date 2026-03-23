@@ -1,0 +1,116 @@
+<form
+  #form="ngForm"
+  (ngSubmit)="onSubmit(form)"
+  action=""
+  method="post"
+  class="p-3 rounded-2 mb-10"
+>
+  <div class="mb-3">
+    <label for="title" class="form-label fw-bold"
+      >Add Books You Have Read</label
+    >
+    <input
+      type="text"
+      class="form-control"
+      id="title"
+      placeholder="Name of Book"
+      #title="ngModel"
+      [(ngModel)]="formData.title"
+      name="title"
+      autocomplete="off"
+    />
+  </div>
+  <div class="mb-3">
+    <label for="author" class="form-label">Author</label>
+    <input
+      type="text"
+      class="form-control"
+      id="author"
+      placeholder="Author's name"
+      #author="ngModel"
+      [(ngModel)]="formData.author"
+      name="author"
+      autocomplete="off"
+    />
+  </div>
+  <div class="mb-3">
+    <label for="publicationYear" class="form-label">Publication Year</label>
+    <select
+      type="number"
+      class="form-control"
+      id="publicationYear"
+      #publicationYear="ngModel"
+      [(ngModel)]="formData.publicationYear"
+      name="publicationYear"
+    >
+      <option *ngFor="let year of years" value="{{ year }}">{{ year }}</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label for="genre" class="form-label">Genre</label>
+    <input
+      type="text"
+      class="form-control"
+      id="genre"
+      #genre="ngModel"
+      [(ngModel)]="formData.genre"
+      name="genre"
+      autocomplete="off"
+    />
+  </div>
+  <div class="mb-3">
+    <label for="rating" class="form-label">Rating</label>
+    <input
+      type="number"
+      class="form-control"
+      id="rating"
+      min="1"
+      max="5"
+      #rating="ngModel"
+      [(ngModel)]="formData.rating"
+      name="rating"
+      autocomplete="off"
+    />
+  </div>
+  <div class="mb-3">
+    <label for="startDate" class="form-label">Start Date</label>
+    <input
+      type="date"
+      class="form-control"
+      id="startDate"
+      #startDate="ngModel"
+      [(ngModel)]="formData.startDate"
+      name="startDate"
+      autocomplete="off"
+      max="{{ formData.endDate | date: 'yyyy-MM-dd' }}"
+    />
+  </div>
+  <div class="mb-3">
+    <label for="endDate" class="form-label">End Date</label>
+    <input
+      type="date"
+      class="form-control"
+      id="endDate"
+      #endDate="ngModel"
+      [(ngModel)]="formData.endDate"
+      name="endDate"
+      autocomplete="off"
+      min="{{ formData.startDate | date: 'yyyy-MM-dd' }}"
+      max="{{ formData.endDate | date: 'yyyy-MM-dd' }}"
+    />
+  </div>
+  <div class="mb-3">
+    <label for="summary" class="form-label">Summary</label>
+    <textarea
+      class="form-control"
+      id="summary"
+      rows="3"
+      placeholder="Write book's summary"
+      #summary="ngModel"
+      [(ngModel)]="formData.summary"
+      name="summary"
+      autocomplete="off"
+    ></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>

@@ -1,0 +1,29 @@
+<div class="bg-body-tertiary text-center py-5 rounded-2">
+  <h1 class="display-6 fw-bold">Books That I Read</h1>
+</div>
+<div class="row mt-5">
+  <div class="col-6">
+    <app-readbooks-detail-form />
+  </div>
+  <div class="col-6">
+    <h1>Book List</h1>
+    <div
+      *ngFor="let book of books; let i = index"
+      class="book-item rounded-2 w-75 p-3 mb-3 bg-body-secondary"
+    >
+      <p class="book-title d-flex">
+        <span class="flex-grow-1">{{ i + 1 }}. Title: {{ book.title }} </span>
+        <span class="text-danger icon-trash" (click)="onDelete(book.bookId)">
+          <i class="fa-solid fa-trash"></i>
+        </span>
+      </p>
+      <p class="book-author">Author: {{ book.author }}</p>
+      <p>Published: {{ book.publicationYear }}</p>
+      <p>Genre: {{ book.genre }}</p>
+      <p>Rating: {{ book.rating }}/5</p>
+      <p>Start date: {{ book.startDate | date: "MM/dd/yyyy" }}</p>
+      <p>End date: {{ book.endDate | date: "MM/dd/yyyy" }}</p>
+      <p>Summary: {{ book.summary }}</p>
+    </div>
+  </div>
+</div>

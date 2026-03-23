@@ -1,0 +1,22 @@
+.book-title {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.book-item {
+  padding: 20px;
+  border: 1px solid rgb(204, 204, 204);
+  margin-bottom: 10px;
+}
+
+.book-item p {
+  margin: 2px 0;
+}
+
+.icon-trash {
+  color: red;
+  cursor: pointer;
+  :hover {
+    color: darkred;
+  }
+}
